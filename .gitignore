@@ -12,4 +12,5 @@ dist/
 
 # Local App
 *.db
+!backend/sql_app.db
 backend/Bible Promises 2025.pdf

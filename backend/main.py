@@ -64,10 +64,6 @@ async def upload_file(file: UploadFile = File(...), db: Session = Depends(get_db
     db.commit()
     return {"message": f"Successfully parsed and added {count} promises."}
 
-@app.get("/")
-def read_root():
-    return {"message": "Manna Bible Promise Generator API"}
-
 from fastapi.staticfiles import StaticFiles
 import os
 
