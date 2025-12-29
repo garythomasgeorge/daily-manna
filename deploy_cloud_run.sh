@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Configuration
-SERVICE_NAME="manna-promise-generator"
+SERVICE_NAME="gloria-promise-generator"
 REGION="us-central1"
 
 # Get current project ID
