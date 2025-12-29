@@ -8,7 +8,7 @@ function App() {
     <Router>
       <div className="app-content">
         <h1>
-          <Link to="/">Manna: Daily Promises</Link>
+          <Link to="/">Gloria New Year Promises: 2026</Link>
         </h1>
 
         <Routes>
