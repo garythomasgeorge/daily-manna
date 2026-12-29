@@ -1,8 +1,8 @@
 # Stage 1: Build Frontend
-FROM node:20-alpine as frontend-build
+FROM node:22-alpine AS frontend-build
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
-RUN npm install
+RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
@@ -10,13 +10,8 @@ RUN npm run build
 FROM python:3.11-slim
 WORKDIR /app
 
-# Install system dependencies for PyMuPDF if needed (often wheels are enough)
-# RUN apt-get update && apt-get install -y ...
-
 COPY requirements.txt .
-# If requirements.txt doesn't exist, we can install directly or generate it.
-# We'll assume requirements.txt is generated or we install specific packages
-RUN pip install fastapi uvicorn sqlalchemy python-docx pymupdf python-multipart
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend code
 COPY backend ./backend
@@ -33,3 +28,4 @@ EXPOSE 8080
 # Run command
 # Cloud Run expects listening on PORT env var (default 8080)
 CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
+

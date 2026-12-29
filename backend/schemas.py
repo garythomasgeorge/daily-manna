@@ -15,3 +15,8 @@ class Promise(PromiseBase):
 
     class Config:
         from_attributes = True
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+

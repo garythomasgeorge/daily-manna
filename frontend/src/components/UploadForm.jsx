@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 const API_URL = import.meta.env.PROD ? "" : "http://localhost:8000";
 
-const UploadForm = () => {
+const UploadForm = ({ authToken, onUnauthorized }) => {
     const [file, setFile] = useState(null);
     const [message, setMessage] = useState("");
     const [uploading, setUploading] = useState(false);
+    const fileInputRef = useRef(null);
 
     const handleFileChange = (e) => {
         setFile(e.target.files[0]);
@@ -24,10 +25,24 @@ const UploadForm = () => {
         try {
             const response = await fetch(`${API_URL}/upload`, {
                 method: "POST",
+                headers: {
+                    Authorization: `Bearer ${authToken}`,
+                },
                 body: formData,
             });
 
-            const data = await response.json();
+            if (response.status === 401) {
+                setMessage("Error: Session expired. Please log in again.");
+                onUnauthorized?.();
+                return;
+            }
+
+            let data = {};
+            try {
+                data = await response.json();
+            } catch {
+                data = {};
+            }
 
             if (!response.ok) {
                 throw new Error(data.detail || "Upload failed");
@@ -35,7 +50,9 @@ const UploadForm = () => {
 
             setMessage(data.message);
             setFile(null);
-            document.getElementById('file-input').value = "";
+            if (fileInputRef.current) {
+                fileInputRef.current.value = "";
+            }
         } catch (err) {
             setMessage(`Error: ${err.message}`);
         } finally {
@@ -53,6 +70,7 @@ const UploadForm = () => {
                 </p>
                 <input
                     id="file-input"
+                    ref={fileInputRef}
                     type="file"
                     accept=".txt,.pdf,.docx"
                     onChange={handleFileChange}
@@ -68,3 +86,4 @@ const UploadForm = () => {
 };
 
 export default UploadForm;
+

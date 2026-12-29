@@ -1,9 +1,15 @@
 node_modules
 frontend/node_modules
+.venv
 venv
 __pycache__
 .git
 .DS_Store
+.env
+.env.*
+.firebaserc
 *.db
+!backend/sql_app.db
 frontend/dist
 static
+

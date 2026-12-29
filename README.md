@@ -88,10 +88,10 @@ python backend/cleanup.py
 
 ## 🔐 Admin Access
 
-Access the admin portal at `/admin`:
+Access the admin portal at `/admin`. Authentication is verified on the backend (`POST /auth/login`) using environment variables:
 
-- **Username**: `admin`
-- **Password**: `manna2025`
+- **`ADMIN_USERNAME`**: defaults to `admin`
+- **`ADMIN_PASSWORD`**: required (configured via Secret Manager secret `gloria-promises-admin-password` on Cloud Run)
 
 ## 🚢 Deployment
 
